@@ -96,3 +96,12 @@ Retention previews use fixed documented timestamps and explicit owner-approved b
 New registration, password change, reset and initial owner enrollment screen a modest local common-password and account-context list. Screening does not query an external service or normalize the bytes ultimately hashed. Existing password verification and guarded legacy rehash remain compatible; no password or MFA reset is part of deployment.
 
 Mailbox progress is derived from persisted current-generation bodies and explicit oversized-message exclusions, rather than assuming every UID below a cursor was downloaded. Interrupted or omitted bodies remain retryable, including historical gaps. Unexpected response UIDs are ignored, retained bodies are preserved, and previously evicted bodies are backfilled only after a verified fetch. Physical cache eviction remains disabled. No new schema or provider credential is needed.
+
+
+## Validation and access-invariant release045
+
+Take and verify an encrypted backup before migration045. Existing scan evidence defaults to policy1; new validation policy2 never treats an old clean verdict as current permission. Metadata revalidation preserves bytes/history and requires a fresh antivirus verdict before release. Public-media startup preflight upgrades and rescans approved assets before the API starts. Keep quarantine and scanner failure gates enabled; blocked metadata is not a malware finding.
+
+Raster checks bound dimensions/header parsing without allocating decoded images. ZIP checks bound member/path/offset/declared-expansion metadata without extracting; encrypted, unsupported and unsafe structures remain private. These checks do not prove payload CRC, actual expansion or absence of malware; ClamAV remains required. Current limits and correction guidance live in the reusable policy modules.
+
+Global role changes, organization role changes and customer deactivation serialize before user locks, recheck the current session/authority, and commit revocation/audit together. Preserve the last active MFA Super Admin and an active owner where other enabled organization members remain. A solo customer may still deactivate access through the existing retention-review flow; no erasure engine or new MFA reset is introduced.

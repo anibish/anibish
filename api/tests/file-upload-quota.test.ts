@@ -127,12 +127,12 @@ test('unacknowledged successful COMMIT is reconciled from the real database with
 });
 
 test('oversized/truncated multipart never persists partial bytes and all authorization failures release admission',async()=>{
- const before=await snapshot();const oversized=await upload(Buffer.alloc(10*1024*1024+1,65));assert.equal(oversized.statusCode,413,oversized.body);assert.deepEqual(await snapshot(),before);
+ const before=await snapshot();const oversized=await upload(Buffer.alloc(10*1024*1024+1,65));assert.equal(oversized.statusCode,413,oversized.body);assert.match(oversized.json().error,/10 MiB.*FILE_SIZE_LIMIT.*No partial file.*Resize.*split.*upload again/);assert.deepEqual(await snapshot(),before);
  assert.throws(()=>validateUploadBytes(Buffer.from('partial'),true),/No partial file/);
  assert.equal((await upload(Buffer.from('wrong tenant'),one.cookie,{org_id:two.user.org_id})).statusCode,403);
  assert.equal((await upload(Buffer.from('private'),one.cookie,{internal:'true'})).statusCode,403);
  assert.equal((await upload(Buffer.from('no mfa'),noMfa.cookie)).statusCode,403);
  assert.equal((await upload(Buffer.from('unsupported'),one.cookie,{},'binary.exe','application/octet-stream')).statusCode,400);
- assert.equal((await upload(Buffer.alloc(0))).statusCode,400);assert.deepEqual(await snapshot(),before);
+ const empty=await upload(Buffer.alloc(0));assert.equal(empty.statusCode,400);assert.match(empty.json().error,/EMPTY_FILE.*No file was saved.*non-empty.*retry/);assert.deepEqual(await snapshot(),before);
  const valid=await upload(Buffer.from('capacity remains usable'));assert.equal(valid.statusCode,200,valid.body);
 });

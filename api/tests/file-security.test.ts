@@ -12,6 +12,8 @@ import {migrate} from '../migrate';
 
 import {enqueueFileScan,fileSecurityStatus,fileTypeEvidence,requireCleanComposition,runFileScanBatch,safeFileName,scanWithClamd} from '../file-security';
 import {syncMailbox} from '../mail-centre';
+import {rasterFixtures} from './raster-fixtures';
+import {storedZip} from './archive-fixtures';
 import type {ImapFlow} from 'imapflow';
 
 let app:Awaited<ReturnType<typeof buildServer>>,clamd:Server;
@@ -44,7 +46,7 @@ async function createFile(data:Buffer,name='source.zip',mime='application/zip',i
  await pool.query('INSERT INTO files(id,org_id,user_id,name,mime,size,storage_key,sha256,internal) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9)',[id,customer.user.org_id,customer.user.id,name,mime,data.length,key,'test-hash',internal]);
  const scan=await enqueueFileScan('file',id,data,name,mime);return {id,scan,key};
 }
-const zip=(text:string)=>Buffer.concat([Buffer.from('504b0304','hex'),Buffer.from(text)]);
+const zip=storedZip;
 async function scan(ids:string[]){return runFileScanBatch(scanWithClamd,ids);}
 
 test('safe filenames, strict magic and bounded code archives retain evidence without extraction',()=>{
@@ -143,7 +145,7 @@ test('outbound composition cannot send or sync unscanned bytes, including filena
 });
 
 test('public media needs both explicit publication approval and a verified clean scan',async()=>{
- const bytes=Buffer.from('89504e470d0a1a0a0000000049454e44ae426082','hex'),file=await createFile(bytes,'gallery.png','image/png');
+ const bytes=rasterFixtures.png,file=await createFile(bytes,'gallery.png','image/png');
  assert.equal((await call('GET','/public/media/'+file.id)).statusCode,404);
  const body={publication_rights_confirmed:true,approved:true};
  assert.equal((await call('POST','/cms/media/'+file.id+'/approve',body,customer.cookie)).statusCode,403);

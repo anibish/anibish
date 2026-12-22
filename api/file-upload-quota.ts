@@ -6,6 +6,7 @@ import {pool} from './db';
 import {fail} from './security';
 
 const MiB=1024*1024,GiB=1024*MiB;
+export const FILE_UPLOAD_SIZE_ERROR='The file exceeds the 10 MiB upload limit (FILE_SIZE_LIMIT). No partial file was saved. Resize or re-export images, or split a large archive into smaller files, then upload again.';
 export const FILE_UPLOAD_QUOTA_LOCK=871491;
 let activeUploads=0;
 /** Only these bounded, non-sensitive operational messages may reach clients for 5xx errors. */
@@ -29,8 +30,8 @@ export async function withFileUploadAdmission<T>(work:()=>Promise<T>):Promise<T>
  try{return await work();}finally{activeUploads--;}
 }
 export function validateUploadBytes(bytes:Buffer,truncated:boolean){
- if(truncated||bytes.length>10*MiB)fail(413,'The file exceeds the 10 MB upload limit. No partial file was saved.');
- if(!bytes.length)fail(400,'The selected file is empty. No file was saved.');
+ if(truncated||bytes.length>10*MiB)fail(413,FILE_UPLOAD_SIZE_ERROR);
+ if(!bytes.length)fail(400,'The selected file is empty (EMPTY_FILE). No file was saved. Choose a non-empty original file and retry.');
 }
 type Upload={id:string;userId:string;orgId:string;root:string;key:string;data:Buffer};
 async function checkQuota(db:PoolClient,input:Upload){

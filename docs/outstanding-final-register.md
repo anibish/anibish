@@ -2,6 +2,18 @@
 
 This is the current register. Earlier completion reports are historical snapshots. Preserve the approved1.25 typography, actual owner MFA, working Hostinger/Brevo credentials, private evidence and isolated VPS resources. Payments remain sandbox-only.
 
+## Current publication and security continuation0.6.2
+
+VERIFIED IN PRODUCTION: the owner explicitly cleared all96 anonymous delivery descriptions as written. All96 exact drafts were published atomically with the approval tied to the reviewed manifest, truthful maintenance provenance and idempotent replay. Public `/work` now has119 entries; all136completed Fiverr orders are represented by four collections covering40orders plus96delivery records. These are not136verified unique projects. Reviews remain82, recognitions six, and original evidence/source permissions private. Complete initial rendering and desktop/mobile collection checks passed with no pagination.
+
+VERIFIED LOCALLY: source security follow-up adds bounded raster/ZIP metadata validation without decoding/extraction, explicit policy-version2 evidence and a fresh antivirus requirement for legacy clean records. Known malware remains quarantined. Role changes and customer deactivation share a transactional access-change lock, fresh actor/session checks, owner floors and atomic audit/session revocation. Same-role replay preserves sessions. Rejection messages explain safe correction/retry. Current published media and all74private originals passed a read-only metadata compatibility check without byte changes.
+
+The release retains the approved typography, owner MFA/credentials, working email transports and sandbox-only payments. Legal/provider/offsite/independent-assurance dependencies remain distinct; no compliance certification or new original-source publication is asserted. Final production runtime, test counts and recovery evidence are recorded in the private owner report after rollout.
+
+## Historical release checkpoints
+
+The following dated tables and release notes describe earlier checkpoints. Their former23-case/96-pending counts are superseded by the119-entry publication above.
+
 ## Current continuation0.6.0
 
 The completed public0.5.2 baseline displays all23 published portfolio entries,82 reviews and six recognitions without pagination.23 is a publication count, not a hidden result limit. All136 completed Fiverr orders are accounted for:40 are represented by four approved collections and96 have private delivery-record proposals awaiting specific public-description clearance. All23 GitHub repositories are reconciled; every previously approved product group is already public. Do not count orders, repositories and cases as equivalent projects.
